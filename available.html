@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="w3-center">Available Pets</h2>
+
+<div class="pet-grid">
+    {% for pet in pets %}
+    <div class="pet-card">
+        <img src="{{ url_for('static', filename='adoptable/' ~ pet.image) }}" alt="{{ pet.name }}">
+        <div class="pet-info">
+            <h4>{{ pet.name }}</h4>
+          <a href="{{ url_for('adopt_pet', pet_id=pet.id) }}" class="btn btn-primary btn-sm mt-2">Adopt</a>
+
+
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

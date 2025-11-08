@@ -1,0 +1,38 @@
+<h2>🐾 Adoption Requests</h2>
+
+{% if requests %}
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Pet</th>
+            <th>Requester</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Address</th>
+            <th>Status</th>
+            <th>Date & Time</th>
+            <th>Actions</th>
+        </tr>
+        {% for req in requests %}
+        <tr>
+            <td>
+                {{ req.pet_name }}<br>
+                {% if req.pet_image %}
+                    <img src="{{ req.pet_image }}" width="100">
+                {% endif %}
+            </td>
+            <td>{{ req.name }}</td>
+            <td>{{ req.email }}</td>
+            <td>{{ req.phone }}</td>
+            <td>{{ req.address }}</td>
+            <td>{{ req.status }}</td>
+            <td>{{ req.date_time }}</td>
+            <td>
+                <a href="{{ url_for('approve_request', req_id=req.request_id) }}">✅ Approve</a> |
+                <a href="{{ url_for('reject_request', req_id=req.request_id) }}">❌ Reject</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+{% else %}
+    <p>No adoption requests yet.</p>
+{% endif %}

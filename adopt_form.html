@@ -1,0 +1,39 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div style="display:flex; justify-content:center; align-items:center; min-height:70vh;">
+    <div style="background:#fff; padding:30px; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.2); width:100%; max-width:400px;">
+        <h2 class="text-center" style="margin-bottom:20px;">Adopt {{ pet.name }}</h2>
+        <form method="post">
+            <div style="margin-bottom:15px;">
+                <label for="name" style="font-weight:500;">Your Name</label>
+                <input type="text" id="name" name="name" placeholder="Enter your name" required
+                       style="width:100%; padding:10px; border-radius:6px; border:1px solid #ccc;">
+            </div>
+
+            <div style="margin-bottom:15px;">
+                <label for="email" style="font-weight:500;">Email</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required
+                       style="width:100%; padding:10px; border-radius:6px; border:1px solid #ccc;">
+            </div>
+
+            <div style="margin-bottom:15px;">
+                <label for="phone" style="font-weight:500;">Phone</label>
+                <input type="text" id="phone" name="phone" placeholder="Enter your phone number" required
+                       style="width:100%; padding:10px; border-radius:6px; border:1px solid #ccc;">
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <label for="address" style="font-weight:500;">Address</label>
+                <textarea id="address" name="address" placeholder="Enter your address" required
+                          style="width:100%; padding:10px; border-radius:6px; border:1px solid #ccc; resize:none;"></textarea>
+            </div>
+
+            <button type="submit" style="width:100%; padding:12px; background-color:#0d6efd; color:#fff; border:none; border-radius:6px; font-weight:500;">
+                Submit Request
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}
